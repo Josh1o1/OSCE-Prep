@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OSCE Prep ✦</title>
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e0e11">
 <style>
 :root{--bg:#0e0e11;--card:#17171c;--ink:#ece8df;--mut:#8b8a90;--gold:#d8b46a;--ok:#7fc8a0;--bad:#e07a7a;--line:#2a2a31}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,'Times New Roman',serif;padding:18px 16px 90px;max-width:640px;margin:auto}
@@ -18,9 +19,9 @@ nav button{background:none;border:0;color:var(--mut);font:12px Georgia,serif;dis
 .bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
 input{background:#101014;border:1px solid var(--line);color:var(--ink);padding:10px;border-radius:8px;font:18px Georgia,serif;width:140px}
 .sel{background:var(--gold);color:#17140d}.ok{color:var(--ok)}.bad{color:var(--bad)}
-.fl{min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:19px;cursor:pointer}
+.hero{width:100%;border-radius:12px;margin:8px 0;border:1px solid var(--line)}.fl{min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:19px;cursor:pointer}
 </style></head><body>
-<h1>O S C E &nbsp;P R E P <i>✦</i></h1>
+<h1><img src="icon-192.png" alt="" style="width:34px;height:34px;border-radius:9px;vertical-align:middle;margin-right:12px">O S C E &nbsp;P R E P <i>✦</i></h1>
 <p class="sub">clinical skills, beautifully rehearsed</p><div class="rule"></div>
 <div id="app"></div>
 <nav id="nav"></nav>
@@ -55,7 +56,7 @@ function go(v){clearInterval(tm);tabs.forEach(t=>$("#t"+t[0]).classList.toggle("
 const A=h=>$("#app").innerHTML=h;
 const V={};
 V.lib=()=>A(`<p class="g">◈ Station library · ${S.length} stations</p>`+S.map((s,i)=>`<button class="row" onclick="show(${i})">${i+1}. ${s.n}</button>`).join(""));
-function show(i){const s=S[i];A(`<button class="b s" onclick="go('lib')">← back</button><h3 class="g">${s.n}</h3><div class="c m">${s.t}</div><ol>${full(s).map(x=>`<li>${x}</li>`).join("")}</ol><div class="c"><b class="g">◆ Key facts</b>${s.k.map(k=>`<p>${k[0]}<br><span class="ok">${k[1]}</span></p>`).join("")}</div><button class="b f" onclick="exam(${i})">▷ Practice as exam</button>`)}
+function show(i){const s=S[i];A(`<button class="b s" onclick="go('lib')">← back</button><h3 class="g">${s.n}</h3><div class="c m">${s.t}</div><img class="hero" src="img/${i+1}.jpg" alt="" onerror="this.remove()"><ol>${full(s).map(x=>`<li>${x}</li>`).join("")}</ol><div class="c"><b class="g">◆ Key facts</b>${s.k.map(k=>`<p>${k[0]}<br><span class="ok">${k[1]}</span></p>`).join("")}</div><button class="b f" onclick="exam(${i})">▷ Practice as exam</button>`)}
 let E;
 V.exam=()=>A(`<p class="g">▷ Exam simulator</p><p class="m">Random station, 10:00 timer, scored 3 Excellent · 2 Satisfactory · 1 Needs practice · 0 Poor.</p><button class="b f" onclick="exam()">✦ Random station</button>`+S.map((s,i)=>`<button class="row" onclick="exam(${i})">${s.n}</button>`).join(""));
 function exam(i){if(i==null)i=Math.random()*S.length|0;const s=S[i];E={i,it:full(s),sc:[],t:600};draw();tm=setInterval(()=>{E.t--;const e=$("#tm");if(e)e.textContent=fmt(E.t);if(E.t<=0)fin()},1000)}
@@ -74,4 +75,5 @@ V.card=()=>{F={d:shuf(S.flatMap(s=>s.k.map(k=>[s.n,...k]))),i:0,f:0};dF()};
 function dF(){const c=F.d[F.i];A(`<p class="g">✧ Flashcards · ${F.i+1}/${F.d.length}</p><div class="c fl" onclick="F.f=!F.f;dF()">${F.f?`<span class="ok">${c[2]}</span>`:`<span>${c[1]}<br><span class="m">${c[0]}</span></span>`}</div><p class="m" style="text-align:center">tap to flip</p><button class="b f" onclick="F.i=(F.i+1)%F.d.length;F.f=0;dF()">Next →</button>`)}
 V.prog=()=>{const rows=S.map((s,i)=>{const a=st[i]||[],l=a.length?a[a.length-1]:null;return{n:s.n,l,c:a.length}}),w=rows.filter(r=>r.l!=null).sort((a,b)=>a.l-b.l)[0];A(`<p class="g">◉ Progress</p>`+(w?`<div class="c">Weakest: <b class="bad">${w.n}</b> (${w.l}%)</div>`:`<p class="m">No exams yet. Try the simulator ▷</p>`)+rows.map(r=>`<div class="c">${r.n}<span class="m"> · ${r.c} tries</span><div class="bar"><i style="width:${r.l||0}%"></i></div><span class="m">${r.l==null?"not attempted":"last "+r.l+"%"}</span></div>`).join("")+`<button class="b s" onclick="if(confirm('Reset progress?')){st={};save();go('prog')}">reset</button>`)};
 go("lib");
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script></body></html>
